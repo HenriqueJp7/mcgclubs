@@ -1,0 +1,448 @@
+/* ==========================================================================
+   CLUBES MCG — estilos (mobile-first, sem frameworks)
+   Paleta: azul #1a8fd1 + branco
+   ========================================================================== */
+
+:root {
+  --azul: #1a8fd1;
+  --azul-escuro: #0b5f91;
+  --azul-claro: #e8f5fd;
+  --branco: #ffffff;
+  --cinza-texto: #33404a;
+  --cinza-suave: #6b7683;
+  --cinza-borda: #e3e8ee;
+  --fundo: #f6f9fc;
+  --sombra: 0 4px 16px rgba(18, 55, 82, 0.08);
+  --sombra-hover: 0 8px 28px rgba(18, 55, 82, 0.16);
+  --raio: 14px;
+  --transicao: 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  color: var(--cinza-texto);
+  background: var(--fundo);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--azul);
+  text-decoration: none;
+}
+
+/* ----------------------------- Layout base ------------------------------ */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.seccao {
+  padding: 56px 0;
+}
+
+.seccao__titulo {
+  font-size: 1.6rem;
+  margin: 0 0 8px;
+}
+
+.seccao__sub {
+  margin: 0 0 32px;
+  color: var(--cinza-suave);
+}
+
+/* ------------------------------- Header --------------------------------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--branco);
+  border-bottom: 1px solid var(--cinza-borda);
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  font-size: 1.15rem;
+  color: var(--azul-escuro);
+}
+
+.logo__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--azul);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* Menu horizontal de clubes */
+.nav-clubes {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 20px;
+  border-top: 1px solid var(--cinza-borda);
+  max-width: 1120px;
+  margin: 0 auto;
+  scrollbar-width: thin;
+}
+
+.nav-clubes a {
+  white-space: nowrap;
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: var(--cinza-suave);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: var(--transicao);
+}
+
+.nav-clubes a:hover {
+  background: var(--azul-claro);
+  color: var(--azul-escuro);
+}
+
+/* -------------------------------- Botões -------------------------------- */
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transicao);
+  text-align: center;
+}
+
+.btn--primary {
+  background: var(--azul);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--azul-escuro);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--azul);
+  border: 2px solid var(--azul);
+}
+
+.btn--ghost:hover {
+  background: var(--azul-claro);
+}
+
+.btn--block {
+  display: block;
+  width: 100%;
+}
+
+.btn--destaque {
+  box-shadow: 0 6px 18px rgba(26, 143, 209, 0.35);
+}
+
+/* --------------------------------- Hero --------------------------------- */
+.hero {
+  background: linear-gradient(135deg, var(--azul) 0%, var(--azul-escuro) 100%);
+  color: #fff;
+  padding: 64px 0;
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  margin: 0 0 14px;
+  line-height: 1.15;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  max-width: 560px;
+  margin: 0 0 26px;
+  opacity: 0.95;
+}
+
+.hero .btn--primary {
+  background: #fff;
+  color: var(--azul-escuro);
+}
+
+.hero .btn--primary:hover {
+  background: var(--azul-claro);
+}
+
+/* --------------------------------- Cards -------------------------------- */
+.grid {
+  display: grid;
+  gap: 22px;
+}
+
+.grid--auto {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.card {
+  background: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: var(--transicao);
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-hover);
+}
+
+.card__img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.card__body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.card__meta {
+  margin: 0;
+  color: var(--cinza-suave);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.card__desc {
+  margin: 0;
+  color: var(--cinza-texto);
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.card .btn {
+  margin-top: 8px;
+}
+
+.badge {
+  align-self: flex-start;
+  background: var(--azul-claro);
+  color: var(--azul-escuro);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* --------------------------- Barra de progresso ------------------------- */
+.progresso__barra {
+  background: var(--cinza-borda);
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.progresso__barra span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--azul) 0%, var(--azul-escuro) 100%);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.progresso__texto {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--azul-escuro);
+}
+
+/* ------------------------- Formulário de inscrição ---------------------- */
+.form-wrap {
+  background: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 28px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.form-wrap h2 {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+}
+
+.form-wrap .form-clube {
+  color: var(--azul-escuro);
+  font-weight: 700;
+}
+
+.campo {
+  margin-bottom: 18px;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.campo input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--cinza-borda);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: var(--transicao);
+}
+
+.campo input:focus {
+  outline: none;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(26, 143, 209, 0.15);
+}
+
+.campo .nota {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--cinza-suave);
+}
+
+.campo .obrigatorio {
+  color: #e74c3c;
+}
+
+.clube-pill {
+  display: inline-block;
+  background: var(--azul-claro);
+  color: var(--azul-escuro);
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+/* ------------------------------ Confirmação ----------------------------- */
+.confirmacao {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.confirmacao__cartao {
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 44px 32px;
+  max-width: 560px;
+}
+
+.confirmacao__icone {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: var(--azul-claro);
+  color: var(--azul);
+  display: grid;
+  place-items: center;
+  font-size: 2.6rem;
+}
+
+.confirmacao h1 {
+  margin: 0 0 14px;
+  font-size: 1.8rem;
+  color: var(--azul-escuro);
+}
+
+.confirmacao p {
+  margin: 0 0 26px;
+  color: var(--cinza-texto);
+  font-size: 1.05rem;
+}
+
+/* -------------------------------- Rodapé -------------------------------- */
+.footer {
+  background: var(--azul-escuro);
+  color: #cfe6f6;
+  padding: 32px 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.footer strong {
+  color: #fff;
+}
+
+/* ------------------------------ Responsivo ------------------------------ */
+@media (min-width: 640px) {
+  .hero h1 {
+    font-size: 2.7rem;
+  }
+  .seccao__titulo {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .header__bar {
+    flex-wrap: wrap;
+  }
+  .logo {
+    font-size: 1rem;
+  }
+}

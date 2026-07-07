@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscrições — Clubes MCG</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__bar">
+      <a class="logo" href="index.html">
+        <span class="logo__mark">MCG</span>
+        <span>CLUBES MCG</span>
+      </a>
+      <a class="btn btn--primary btn--destaque" href="inscricoes.html">INSCRIÇÕES</a>
+    </div>
+    <nav class="nav-clubes" id="nav-clubes" aria-label="Clubes"></nav>
+  </header>
+
+  <!-- Grid de clubes -->
+  <section class="seccao">
+    <div class="container">
+      <h1 class="seccao__titulo">Inscreve-te num clube</h1>
+      <p class="seccao__sub">Escolhe um clube e carrega em "Inscrever-me". É rápido — só precisamos do essencial.</p>
+      <div class="grid grid--auto" id="grid-clubes"></div>
+    </div>
+  </section>
+
+  <!-- Formulário de inscrição (oculto até escolher um clube) -->
+  <section class="seccao" id="seccao-formulario" hidden style="background:#fff;border-top:1px solid var(--cinza-borda);">
+    <div class="container">
+      <div class="form-wrap">
+        <h2>Inscrição</h2>
+        <p>Clube: <span class="form-clube" id="form-clube-nome"></span></p>
+
+        <form id="form-inscricao" novalidate>
+          <div class="campo">
+            <label for="form-clube-display">Clube selecionado</label>
+            <span class="clube-pill" id="form-clube-display-wrap">
+              <span id="form-clube-display-text"></span>
+            </span>
+            <input type="hidden" id="form-clube-id" name="clube">
+          </div>
+
+          <div class="campo">
+            <label for="form-nome">Nome completo <span class="obrigatorio">*</span></label>
+            <input type="text" id="form-nome" name="nome" required autocomplete="name" placeholder="O teu nome completo">
+          </div>
+
+          <div class="campo">
+            <label for="form-email">E-mail <span class="obrigatorio">*</span></label>
+            <input type="email" id="form-email" name="email" required autocomplete="email" placeholder="nome@exemplo.com">
+          </div>
+
+          <div class="campo">
+            <label for="form-telefone">Número de telefone / WhatsApp <span class="obrigatorio">*</span></label>
+            <input type="tel" id="form-telefone" name="telefone" required autocomplete="tel" placeholder="+351 9XX XXX XXX">
+            <span class="nota">Necessário para o presidente te adicionar ao grupo.</span>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--block">Confirmar inscrição</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>CLUBES MCG</strong> — comunidade, desporto e cultura.</p>
+      <p>&copy; <span id="ano-atual">2026</span> Clubes MCG. Mockup demonstrativo.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
